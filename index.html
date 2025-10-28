@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Schedule</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .search-container {
+            margin-bottom: 1rem;
+        }
+
+        #search {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .talk {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+        }
+
+        .talk h2 {
+            margin-top: 0;
+        }
+
+        .talk .details {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .talk .categories {
+            margin-top: 0.5rem;
+        }
+
+        .talk .category {
+            display: inline-block;
+            background-color: #eee;
+            border-radius: 3px;
+            padding: 0.25rem 0.5rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Event Schedule</h1>
+    </header>
+    <main>
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Search by category...">
+        </div>
+        <div id="schedule-container"></div>
+    </main>
+    <script>
+        const talks = [
+    {
+        "title": "Placeholder Talk 1",
+        "speakers": ["Speaker A"],
+        "categories": ["web", "performance"],
+        "description": "This is a placeholder description."
+    },
+    {
+        "title": "Placeholder Talk 2",
+        "speakers": ["Speaker B", "Speaker C"],
+        "categories": ["ai", "machine-learning"],
+        "description": "This is a placeholder description."
+    },
+    {
+        "title": "Placeholder Talk 3",
+        "speakers": ["Speaker D"],
+        "categories": ["data", "analytics"],
+        "description": "This is a placeholder description."
+    },
+    {
+        "title": "Placeholder Talk 4",
+        "speakers": ["Speaker E"],
+        "categories": ["cloud", "devops"],
+        "description": "This is a placeholder description."
+    },
+    {
+        "title": "Placeholder Talk 5",
+        "speakers": ["Speaker F"],
+        "categories": ["mobile", "android"],
+        "description": "This is a placeholder description."
+    },
+    {
+        "title": "Placeholder Talk 6",
+        "speakers": ["Speaker G"],
+        "categories": ["security", "privacy"],
+        "description": "This is a placeholder description."
+    }
+];
+
+const scheduleContainer = document.getElementById('schedule-container');
+const searchInput = document.getElementById('search');
+
+function renderSchedule(filteredTalks) {
+    scheduleContainer.innerHTML = '';
+    let startTime = new Date();
+    startTime.setHours(10, 0, 0, 0);
+
+    filteredTalks.forEach((talk, index) => {
+        const talkElement = document.createElement('div');
+        talkElement.classList.add('talk');
+
+        const time = `${startTime.getHours()}:${startTime.getMinutes().toString().padStart(2, '0')}`;
+        const endTime = new Date(startTime.getTime() + 60 * 60 * 1000);
+        const endTimeString = `${endTime.getHours()}:${endTime.getMinutes().toString().padStart(2, '0')}`;
+
+        talkElement.innerHTML = `
+            <div class="details">
+                <h2>${talk.title}</h2>
+                <p><strong>Time:</strong> ${time} - ${endTimeString}</p>
+            </div>
+            <p><strong>Speakers:</strong> ${talk.speakers.join(', ')}</p>
+            <div class="categories">
+                ${talk.categories.map(category => `<span class="category">${category}</span>`).join('')}
+            </div>
+            <p>${talk.description}</p>
+        `;
+        scheduleContainer.appendChild(talkElement);
+
+        startTime.setMinutes(startTime.getMinutes() + 70);
+
+        if (index === 2) {
+            const lunchBreak = document.createElement('div');
+            lunchBreak.classList.add('talk');
+            lunchBreak.innerHTML = '<h2>Lunch Break</h2>';
+            scheduleContainer.appendChild(lunchBreak);
+            startTime.setMinutes(startTime.getMinutes() + 60);
+        }
+    });
+}
+
+searchInput.addEventListener('input', () => {
+    const searchTerm = searchInput.value.toLowerCase();
+    const filteredTalks = talks.filter(talk => {
+        return talk.categories.some(category => category.toLowerCase().includes(searchTerm));
+    });
+    renderSchedule(filteredTalks);
+});
+
+renderSchedule(talks);
+    </script>
+</body>
+</html>
